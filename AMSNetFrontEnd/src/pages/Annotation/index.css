@@ -1,0 +1,481 @@
+/* FILE: src/pages/Annotation/index.css */
+/* --- Unified Color Palette --- */
+:root {
+  --primary-color: #4096ff;
+  --primary-color-light: #e6f4ff;
+  --primary-color-dark: #0958d9;
+  --background-color: #ffffff;
+  --layout-background-color: #f5f7fa;
+  --sider-background-color: #fafcff;
+  --border-color: #f0f0f0;
+  --text-color-primary: #262626;
+  --text-color-secondary: #595959;
+  --text-color-placeholder: #bfbfbf;
+  --danger-color: #ff4d4f;
+  --success-color: #52c41a;
+  --warning-color: #faad14;
+}
+
+/* --- Base Layout --- */
+.unified-layout {
+  height: 100vh;
+  background-color: var(--layout-background-color);
+}
+
+/* --- Top Header --- */
+.unified-top-header {
+  background-color: var(--background-color) !important;
+  border-bottom: 1px solid var(--border-color);
+  padding: 0 24px !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px;
+  box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
+}
+
+.header-left-controls,
+.header-right-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-center-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.current-file-text {
+  color: var(--text-color-secondary);
+  font-weight: 500;
+  max-width: 400px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* --- Tool Sider (Left) --- */
+.unified-tool-sider {
+  background-color: var(--sider-background-color) !important;
+  border-right: 1px solid var(--border-color);
+  box-shadow: 1px 0 4px rgba(0, 21, 41, 0.05);
+}
+
+.tool-button {
+  width: 44px !important;
+  height: 44px !important;
+  font-size: 18px !important;
+  border-radius: 8px !important;
+}
+
+.tool-button.ant-btn-primary {
+  background-color: var(--primary-color-light) !important;
+  color: var(--primary-color-dark) !important;
+  border-color: var(--primary-color-light) !important;
+}
+
+/* --- Left Explorer Sider --- */
+.unified-explorer-sider {
+  background-color: var(--background-color) !important;
+  border-right: 1px solid var(--border-color);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.show-explorer-handle {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 0 8px 8px 0 !important;
+  z-index: 10;
+  width: 24px;
+  height: 48px;
+  padding: 0;
+}
+
+/* --- Main Content & Canvas --- */
+.main-content-wrapper {
+  position: relative;
+  padding: 0;
+  background: var(--layout-background-color);
+}
+
+.canvas-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: auto;
+  height: calc(100vh - 60px);
+  padding: 16px;
+  position: relative;
+}
+
+.transition-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+  backdrop-filter: blur(2px);
+}
+
+.canvas-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 100%;
+  max-height: 100%;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+  background-color: var(--background-color);
+}
+
+.canvas-wrapper canvas {
+  max-width: 100%;
+  max-height: calc(100vh - 92px);
+  /* 60px header + 32px padding */
+  display: block;
+  object-fit: contain;
+  background-color: var(--background-color);
+}
+
+/* --- Cursors --- */
+.draw-cursor {
+  cursor: crosshair;
+}
+
+.delete-cursor {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23ff4d4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>'), auto;
+}
+
+.canvas-wrapper canvas.resize-nwse {
+  cursor: nwse-resize;
+}
+
+.canvas-wrapper canvas.resize-nesw {
+  cursor: nesw-resize;
+}
+
+.canvas-wrapper canvas.resize-ns {
+  cursor: ns-resize;
+}
+
+.canvas-wrapper canvas.resize-ew {
+  cursor: ew-resize;
+}
+
+.canvas-wrapper canvas.move {
+  cursor: move;
+}
+
+
+/* --- Inspector Sider (Right) --- */
+.resizer-horizontal {
+  width: 5px;
+  height: 100%;
+  background: transparent;
+  cursor: ew-resize;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.unified-inspector-sider {
+  background-color: var(--background-color) !important;
+  border-left: 1px solid var(--border-color);
+  box-shadow: -1px 0 4px rgba(0, 21, 41, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.show-inspector-handle {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 8px 0 0 8px !important;
+  z-index: 10;
+  width: 24px;
+  height: 48px;
+  padding: 0;
+}
+
+.inspector-tabs {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.inspector-tabs .ant-tabs-nav {
+  margin-bottom: 0 !important;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.inspector-tabs .ant-tabs-content-holder,
+.inspector-tabs .ant-tabs-content,
+.inspector-tabs .ant-tabs-tabpane {
+  height: 100%;
+}
+
+.inspector-tabs .ant-tabs-content-holder {
+  flex-grow: 1;
+  overflow-y: hidden;
+}
+
+.tab-pane-content {
+  height: 100%;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tab-pane-content .ant-tabs-tabpane:not(.ant-tabs-tabpane-active) {
+  display: none !important;
+}
+
+.class-list-container {
+  max-height: calc(100vh - 350px);
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+
+.annotation-collapse-container {
+  flex-grow: 1;
+  overflow-y: auto;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  min-height: 50px;
+}
+
+.class-management-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.color-picker-input {
+  width: 28px;
+  height: 28px;
+  padding: 2px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  cursor: pointer;
+  background-color: var(--background-color);
+}
+
+/* --- Data Textareas --- */
+.data-content-textarea {
+  width: 100%;
+  flex-grow: 1;
+  min-height: 100px;
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+  font-size: 13px;
+  color: var(--text-color-primary);
+  background-color: var(--sider-background-color);
+  resize: none;
+}
+
+/* --- Annotation List (Shared) --- */
+.annotation-panel-item .ant-collapse-header {
+  padding: 8px 12px !important;
+}
+
+.color-indicator {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+}
+
+.category-name-text {
+  font-weight: 500;
+}
+
+.annotation-details .ant-descriptions-item-label {
+  width: 80px;
+}
+
+.annotation-details-input {
+  width: 100%;
+}
+
+/* --- Ant Design Overrides & Helpers --- */
+.ant-btn-primary[disabled] {
+  background-color: #f5f5f5 !important;
+  border-color: #d9d9d9 !important;
+  color: rgba(0, 0, 0, 0.25) !important;
+}
+
+.ant-list-item {
+  padding: 8px 12px !important;
+}
+
+.ant-list-item:hover {
+  background-color: var(--primary-color-light);
+}
+
+.ant-collapse-ghost>.ant-collapse-item>.ant-collapse-content {
+  padding: 0;
+}
+
+/* --- File Explorer & History List Styles --- */
+.file-explorer-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 8px;
+}
+
+.file-list-container {
+  flex-grow: 1;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 4px;
+}
+
+.history-list-container {
+  flex-grow: 1;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 4px;
+  min-height: 100px;
+}
+
+.file-list-container .ant-list-item:hover {
+  background-color: var(--primary-color-light) !important;
+}
+
+/* --- KG Property Editor Styles --- */
+.kg-property-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kg-property-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.kg-property-row .ant-form-item {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.kg-feedback-panel {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+}
+
+.kg-chat-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  min-height: 200px;
+}
+
+.kg-chat-history {
+  flex-grow: 1;
+  flex-shrink: 1;
+  overflow-y: auto;
+  min-height: 100px;
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--layout-background-color);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kg-chat-message {
+  padding: 8px 12px;
+  border-radius: 10px;
+  max-width: 85%;
+  word-wrap: break-word;
+}
+
+.kg-chat-message.user {
+  background-color: var(--primary-color);
+  color: white;
+  align-self: flex-end;
+  border-bottom-right-radius: 2px;
+}
+
+.kg-chat-message.ai {
+  background-color: var(--background-color);
+  border: 1px solid var(--border-color);
+  align-self: flex-start;
+  border-bottom-left-radius: 2px;
+}
+
+.kg-chat-message pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+  font-size: 13px;
+  background-color: #f7f7f7;
+  padding: 8px;
+  border-radius: 4px;
+}
+
+.kg-chat-input-form {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* === 在文件末尾增加新样式 === */
+
+.file-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 4px 8px; /* Antd List.Item 默认 padding 较小，统一一下 */
+  border-radius: 4px; /* 和主组件风格统一 */
+}
+
+.file-list-item .file-list-item-text {
+  flex-grow: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-list-item .file-list-item-delete-btn {
+  flex-shrink: 0;
+  visibility: hidden; /* 默认隐藏 */
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out, visibility 0.2s ease-in-out;
+}
+
+.file-list-item:hover .file-list-item-delete-btn {
+  visibility: visible; /* 悬停时显示 */
+  opacity: 1;
+}

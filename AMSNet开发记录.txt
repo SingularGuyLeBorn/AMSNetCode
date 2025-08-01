@@ -1,0 +1,84 @@
+用户注册 登录 上传图片，展示图片。
+记录图片操作，点击 画框 输入文字
+以原始/相同分辨率。
+compmgmt.msc
+
+
+2-科技部
+
+name-
+
+保存到数据库json格式导出 
+
+图片右侧 加入 如下内容
+
+"Name": "Telescopic OPAMP",
+"Input": "Differential pair",
+"Output": "Single ended"
+
+根据坐标在图中画框
+
+1 2 5 6 7 11 12 13 15 17 22 30 30 31
+======================AMSNet==========================
+1. √ 使现在的json框增加一个点击最大化(用左上右下箭头表示)按钮，在原网页弹出新窗口，查看完整json内容的功能，能够自由拖动窗口 
+2. √ 根据新增框更新json并展示在右边 用文本框显示然后框可以点击最大化查看完整内容
+3. √ 点击框内的内容可以对一次性选中的内容存为新的tag 意思是，比如说我现在有五个框，以此点击其中两个框，然后一个按钮（增加tag）可以让这几个框一起染色。
+4. √ 根据json中shape的不同label 如nmos等 在解析按钮所对应的画图函数中 画不同颜色的框
+
+5. 读数据库，可视化数据库 NEO4J CRUD 
+6. √ 撤回按钮取消框之后可更新json内容
+7. √ 增加 新增新类别 删除类别 按钮 
+8. 自选颜色画框 保存更新后的json
+
+======================PCBNet==========================
+PCBNet
+
+
+
+========开会1028==========
+不能用中文...
+可以用 EN/CN一键切换
+把文本变成常量储存下来，然后一键切换就行了(文本放到同一个配置文件)
+
+1. √ 增加 可增加文本框输入 按钮
+2. bootstrap固定布局
+
+
+
+线上版本: http://111.229.103.50:8199/process/
+本地版本: http://localhost:8100/process/
+
+
+0725
+染色模式->换名 kg labeling
+constanting 
+类别支持改名
+连续点击即同类 choose type 
+CurrentMirror 
+节点
+key可手动输入可选择
+
+0728
+1. 添加上下文 是什么？
+复现知识图谱功能 弘扬
+2. 删除graph部分的操作框
+
+dataset_dataset_AMS_CLS_test_images_033.png_4502
+MATCH (n:AMSNet {dataset_dataset_AMS_CLS_test_images_033.png_4502'})
+OPTIONAL MATCH (n)-[r]-(m)
+RETURN n, r, m
+
+MATCH (n:AMSNet {name: 'dataset_dataset_AMS_CLS_train_Bandgap_屏幕截图 2024-11-04 162639.png_964'})
+OPTIONAL MATCH (n)-[r]-(m)
+RETURN n, r, m
+
+
+MATCH (n:AMSNet {name: 'dataset_dataset_AMS_CLS_train_Bandgap_屏幕截图 2024-11-04 162725.png_3364'})
+OPTIONAL MATCH (n)-[r]-(m)
+RETURN n, r, m
+
+MATCH p=()-[r:LNR]->() RETURN p LIMIT 100
+
+
+
+

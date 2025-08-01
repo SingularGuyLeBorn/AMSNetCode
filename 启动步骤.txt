@@ -1,0 +1,21 @@
+1. 启动数据库
+compmgmt.msc 启动MySQL
+
+2. 启动 neo4j 
+启动命令：neo4j console
+
+3. 运行前后端项目
+
+找到windows_amd64文件夹，cmd命令行中输入启动命令
+前端项目
+公网地址：http://amsnet.3s.tunnelfrp.com
+本地地址：http://10.0.33.198:8000  (偶尔会变化 得修改)
+启动命令：sunny.exe --server=s7.tunnelfrp.com:4443 --key=134622439814
+
+后端项目
+公网地址：http://amsnet.free.idcfengye.com
+本地地址：127.0.0.1:8101
+启动命令：sunny.exe --server=free.idcfengye.com:4443 --key=102047439814
+
+4. 通过前端访问
+在浏览器中输入前端项目的公网地址 http://amsnet.3s.tunnelfrp.com 即可访问该项目
